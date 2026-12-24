@@ -8,9 +8,7 @@ const { hash } = bcryptjs;
 
 async function createSuperAdmin() {
   try {
-    await mongoose.connect(
-      `mongodb://127.0.0.1:27017/${process.env.DB_NAME}`,
-    );
+    await mongoose.connect(process.env.MONGO_URI);
 
     const existingAdmin = await User.findOne({
       role: "superAdmin",
